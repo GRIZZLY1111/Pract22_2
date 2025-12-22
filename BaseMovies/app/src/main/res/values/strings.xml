@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">База фильмов</string>
+    <string name="login_title">Вход в «Базу фильмов»</string>
+    <string name="hint_username">Логин</string>
+    <string name="hint_password">Пароль</string>
+    <string name="button_login">Войти</string>
+    <string name="error_empty_field">Поле не может быть пустым</string>
+    <string name="hint_movie_title">Название фильма</string>
+    <string name="button_search">Найти и сохранить</string>
+    <string name="error_empty_title">Введите название фильма</string>
+    <string name="toast_saved">«%1$s» сохранён!</string>
+    <string name="toast_deleted">Фильм удалён</string>
+    <string name="error_not_found">Фильм не найден: %1$s</string>
+    <string name="error_network">Ошибка: %1$s</string>
+</resources>

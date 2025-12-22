@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="button_background">#B00020</color>
+    <color name="button_pressed">#800010</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="background">#0A0A0A</color>
+    <color name="card_background">#1E1E1E</color>
+</resources>
