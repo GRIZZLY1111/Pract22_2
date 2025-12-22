@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+<<<<<<< HEAD
         google {
             content {
                 includeGroupByRegex("com\\.android.*")
@@ -7,6 +8,9 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
+=======
+        google()
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
         mavenCentral()
         gradlePluginPortal()
     }

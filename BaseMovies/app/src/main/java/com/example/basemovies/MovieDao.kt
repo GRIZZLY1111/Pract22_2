@@ -12,7 +12,10 @@ interface MovieDao {
 
     @Delete
     fun deleteMovie(movie: MovieEntity)
+<<<<<<< HEAD
 
     @Update
     fun updateMovie(movie: MovieEntity)
+=======
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
 }

@@ -6,7 +6,11 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
+<<<<<<< HEAD
 @Database(entities = [MovieEntity::class], version = 3, exportSchema = false)
+=======
+@Database(entities = [MovieEntity::class], version = 1, exportSchema = false)
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
 @TypeConverters(MovieConverter::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun movieDao(): MovieDao
@@ -21,8 +25,12 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "movie_database"
+<<<<<<< HEAD
                 ).fallbackToDestructiveMigration()
                     .build()
+=======
+                ).build()
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
                 INSTANCE = instance
                 instance
             }

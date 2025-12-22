@@ -17,8 +17,12 @@ class MovieAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
+<<<<<<< HEAD
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.data_item, parent, false)
+=======
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.data_item, parent, false)
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
         return MovieViewHolder(view)
     }
 
@@ -26,11 +30,15 @@ class MovieAdapter(
         val movie = movies[position]
         holder.titleView.text = movie.title
         holder.genreView.text = movie.genre.joinToString(", ")
+<<<<<<< HEAD
 
         holder.itemView.setOnLongClickListener {
             onItemLongClick(movie)
             true
         }
+=======
+        holder.itemView.setOnClickListener { onItemLongClick(movie) }
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
     }
 
     override fun getItemCount() = movies.size

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+<<<<<<< HEAD
+=======
+
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -24,4 +28,8 @@
             </intent-filter>
         </activity>
     </application>
+<<<<<<< HEAD
+=======
+
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
 </manifest>

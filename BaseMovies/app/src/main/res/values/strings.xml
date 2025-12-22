@@ -1,5 +1,9 @@
 <resources>
+<<<<<<< HEAD
     <string name="app_name">База фильмов</string>
+=======
+    <string name="app_name">BaseMovies</string>
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
     <string name="login_title">Вход в «Базу фильмов»</string>
     <string name="hint_username">Логин</string>
     <string name="hint_password">Пароль</string>
@@ -12,4 +16,10 @@
     <string name="toast_deleted">Фильм удалён</string>
     <string name="error_not_found">Фильм не найден: %1$s</string>
     <string name="error_network">Ошибка: %1$s</string>
+<<<<<<< HEAD
+=======
+    <string name="dialog_delete_title">Удалить?</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
 </resources>

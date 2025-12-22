@@ -1,6 +1,10 @@
 package com.example.basemovies
 
 import android.app.AlertDialog
+<<<<<<< HEAD
+=======
+import android.graphics.Color
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -15,6 +19,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.volley.Request
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
+<<<<<<< HEAD
+=======
+import com.google.android.material.snackbar.Snackbar
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
 import org.json.JSONObject
 
 class MovieListFragment : Fragment() {
@@ -22,6 +30,10 @@ class MovieListFragment : Fragment() {
     private lateinit var etMovieTitle: EditText
     private lateinit var btnSearch: Button
     private lateinit var rvMovies: RecyclerView
+<<<<<<< HEAD
+=======
+    private lateinit var coordinator: View
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
     private lateinit var db: AppDatabase
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -34,6 +46,10 @@ class MovieListFragment : Fragment() {
         etMovieTitle = view.findViewById(R.id.etMovieTitle)
         btnSearch = view.findViewById(R.id.btnSearch)
         rvMovies = view.findViewById(R.id.rvMovies)
+<<<<<<< HEAD
+=======
+        coordinator = view
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
         db = AppDatabase.getDatabase(requireContext())
 
         loadMovies()
@@ -41,7 +57,11 @@ class MovieListFragment : Fragment() {
         btnSearch.setOnClickListener {
             val title = etMovieTitle.text.toString().trim()
             if (title.isEmpty()) {
+<<<<<<< HEAD
                 Toast.makeText(context, R.string.error_empty_title, Toast.LENGTH_SHORT).show()
+=======
+                showError(getString(R.string.error_empty_title))
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
                 return@setOnClickListener
             }
             searchMovie(title)
@@ -49,8 +69,12 @@ class MovieListFragment : Fragment() {
     }
 
     private fun searchMovie(title: String) {
+<<<<<<< HEAD
         // Добавляем lang=ru для русского языка!
         val url = "http://www.omdbapi.com/?t=$title&apikey=c9f089cd&plot=full&lang=ru"
+=======
+        val url = "http://www.omdbapi.com/?t=$title&apikey=c9f089cd&plot=full"
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
         Log.d("OMDb", "Запрос: $url")
 
         val request = StringRequest(
@@ -60,7 +84,11 @@ class MovieListFragment : Fragment() {
                     val obj = JSONObject(response)
                     val error = obj.optString("Error", null)
                     if (error != null) {
+<<<<<<< HEAD
                         Toast.makeText(context, getString(R.string.error_not_found, error), Toast.LENGTH_LONG).show()
+=======
+                        showError(getString(R.string.error_not_found, error))
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
                         return@StringRequest
                     }
 
@@ -81,12 +109,20 @@ class MovieListFragment : Fragment() {
                     }.start()
                 } catch (e: Exception) {
                     Log.e("OMDb", "Ошибка парсинга", e)
+<<<<<<< HEAD
                     Toast.makeText(context, "Ошибка обработки данных", Toast.LENGTH_SHORT).show()
+=======
+                    showError("Ошибка обработки данных")
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
                 }
             },
             { error ->
                 Log.e("OMDb", "Ошибка сети", error)
+<<<<<<< HEAD
                 Toast.makeText(context, getString(R.string.error_network, error.message ?: "неизвестно"), Toast.LENGTH_SHORT).show()
+=======
+                showError(getString(R.string.error_network, error.message ?: "неизвестно"))
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
             }
         )
 
@@ -98,13 +134,31 @@ class MovieListFragment : Fragment() {
             val movies = db.movieDao().getAllMovies()
             requireActivity().runOnUiThread {
                 rvMovies.adapter = MovieAdapter(movies) { movie ->
+<<<<<<< HEAD
                     showActionDialog(movie)
+=======
+                    AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.dialog_delete_title)
+                        .setMessage(movie.title)
+                        .setPositiveButton(R.string.yes) { _, _ ->
+                            Thread {
+                                db.movieDao().deleteMovie(movie)
+                                requireActivity().runOnUiThread {
+                                    loadMovies()
+                                    Toast.makeText(context, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
+                                }
+                            }.start()
+                        }
+                        .setNegativeButton(R.string.no, null)
+                        .show()
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
                 }
                 rvMovies.layoutManager = LinearLayoutManager(context)
             }
         }.start()
     }
 
+<<<<<<< HEAD
     private fun showActionDialog(movie: MovieEntity) {
         AlertDialog.Builder(requireContext())
             .setTitle(movie.title)
@@ -135,6 +189,11 @@ class MovieListFragment : Fragment() {
                     }
                 }
             }
+=======
+    private fun showError(message: String) {
+        Snackbar.make(coordinator, message, Snackbar.LENGTH_LONG)
+            .setTextColor(Color.RED)
+>>>>>>> f83539282c8314e015dc3e0bcf638eda72005ec9
             .show()
     }
 }
